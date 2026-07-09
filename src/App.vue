@@ -1,5 +1,5 @@
 <script setup>
-import CustomCursor from './components/CustomCursor.vue'
+// rsor from './components/CustomCursor.vue'
 import Navbar from './components/Navbar.vue'
 import Home from './components/Home.vue'
 import About from './components/About.vue'
@@ -10,7 +10,6 @@ import Footer from './components/Footer.vue'
 </script>
 
 <template>
-  <CustomCursor />
   <Navbar />
 
   <main>
