@@ -1,0 +1,70 @@
+name: Deploy Vue to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Dependencies
+        shell: powershell
+        run: npm ci
+
+      - name: Build Project
+        shell: powershell
+        run: npm run build
+
+      - name: Check SSH Version
+        shell: powershell
+        run: |
+          where.exe ssh
+          ssh -V
+
+      - name: Remove Old Files
+        shell: powershell
+        run: |
+          ssh `
+            -i "$env:USERPROFILE\.ssh\id_ed25519" `
+            -o StrictHostKeyChecking=no `
+            root@10.20.11.90 `
+            "rm -rf /var/www/portfolio/*"
+
+      - name: Copy Files
+        shell: powershell
+        run: |
+          scp `
+            -i "$env:USERPROFILE\.ssh\id_ed25519" `
+            -o StrictHostKeyChecking=no `
+            -r dist\* `
+            root@10.20.11.90:/var/www/portfolio/
+
+      - name: Fix Permissions
+        shell: powershell
+        run: |
+          ssh `
+            -i "$env:USERPROFILE\.ssh\id_ed25519" `
+            -o StrictHostKeyChecking=no `
+            root@10.20.11.90 `
+            "find /var/www/portfolio -type d -exec chmod 755 {} \; && find /var/www/portfolio -type f -exec chmod 644 {} \;"
+
+      - name: Reload Nginx
+        shell: powershell
+        run: |
+          ssh `
+            -i "$env:USERPROFILE\.ssh\id_ed25519" `
+            -o StrictHostKeyChecking=no `
+            root@10.20.11.90 `
+            "systemctl reload nginx"
