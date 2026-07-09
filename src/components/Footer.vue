@@ -5,7 +5,7 @@ const year = new Date().getFullYear()
 <template>
   <footer class="wrap">
     <p>&copy; {{ year }} Miftahul Huda — dibuat dengan Vue.js</p>
-    <a href="#home" class="back-top">kembali ke atas ↑</a>
+    <a href="#home" class="back-top">kembali ke atas</a>
   </footer>
 </template>
 

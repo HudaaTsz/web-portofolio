@@ -97,15 +97,15 @@ const experience = [
 }
 
 .exp-item::before {
-  content: '';
-  position: absolute;
-  left: -37px;
-  top: 4px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #fff;
-  border: 2px solid var(--accent);
+  /* content: ''; */
+  /* position: absolute; */
+  /* left: -37px; */
+  /* top: 4px; */
+  /* width: 11px; */
+  /* height: 11px; */
+  /* border-radius: 50%; */
+  /* background: #fff; */
+  /* border: 2px solid var(--accent); */
 }
 
 .exp-period {
